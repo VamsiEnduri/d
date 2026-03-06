@@ -2,8 +2,8 @@ import React, { useContext } from 'react'
 import { IoTrashOutline } from "react-icons/io5";
 import { cntxt } from '../../ContextAmp';
 
-const CartItems = () => {
-  const {setCartItems,cartItems}=useContext(cntxt)
+const CartItems = ({cartItems}) => {
+  const {setCartItems}=useContext(cntxt)
   console.log(cartItems)
 
   const deleteItem=(id)=>{
@@ -37,9 +37,13 @@ const CartItems = () => {
     let filtered = updated.filter((x) => x.quantity > 0)
     setCartItems(filtered)
   }
+
+  if(cartItems.length == 0){
+    return <h3>no cart items</h3>
+  }
   return (
     <div>
-      {cartItems.map((x,index) => {
+      {cartItems.length > 0 ? cartItems.map((x,index) => {
         return (
           <div key={index}>
             <img src={x.image} alt="" width={200} />
@@ -56,7 +60,7 @@ const CartItems = () => {
             </button>
           </div>
         )
-      })}
+      }): "no items found"}
     </div>
   )
 }

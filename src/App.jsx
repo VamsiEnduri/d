@@ -4,16 +4,17 @@ import { Route, Routes } from "react-router-dom";
 import Recipes from "./components/Recipes/Recipes";
 import CartItems from "./components/CartItems/CartItems";
 import FavItems from "./components/FavItems/FavItems";
-
+import { useContext } from "react";
+import { cntxt } from "./ContextAmp";
 const App = () => {
-  // const {cartI
+  const {cartItems,setCartItems}=useContext(cntxt)
   return (
     <div>
-      <Nav  />
+      <Nav cartItems={cartItems} />
       <Routes>
         <Route path="/" element={<Home />}/>
         <Route path="/recipes" element={<Recipes   />}/>
-        <Route path="/cart_items" element={<CartItems/>}/>
+        <Route path="/cart_items" element={<CartItems cartItems={cartItems}/>}/>
       </Routes>
     </div>
   );
